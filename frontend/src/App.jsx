@@ -495,9 +495,10 @@ const stopDemo = async () => {
             <tbody>
 
               {
-                transactions
-                  .slice(0, 10)
-                  .map((txn) => (
+                [...transactions]
+                .reverse()
+                .slice(0, 10)
+                .map((txn) => (
 
                     <tr key={txn.id}>
 
@@ -644,7 +645,10 @@ const stopDemo = async () => {
         <div className="fraud-list">
 
           {
-            fraudTransactions.map((txn) => (
+            [...fraudTransactions]
+            .reverse()
+            .slice(0, 10)
+            .map((txn) => (
 
               <div
                 key={txn.id}
