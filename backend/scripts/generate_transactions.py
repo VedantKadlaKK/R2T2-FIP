@@ -3,10 +3,16 @@ import requests
 import time
 
 from faker import Faker
+from urllib.parse import urlencode
 
 fake = Faker()
 
 BASE_URL = "http://127.0.0.1:8000"
+
+USERNAME = "admin"
+PASSWORD = "Admin@123"
+
+HEADERS = {}
 
 MERCHANTS = [
     "Amazon",
@@ -30,7 +36,34 @@ LOCATIONS = [
 ]
 
 
+def get_auth_token():
+
+    login_url = f"{BASE_URL}/auth/login"
+
+    payload = {
+        "username": USERNAME,
+        "password": PASSWORD
+    }
+
+    headers = {
+        "Content-Type":
+            "application/x-www-form-urlencoded"
+    }
+
+    response = requests.post(
+        login_url,
+        data=urlencode(payload),
+        headers=headers
+    )
+
+    token_data = response.json()
+
+    return token_data["access_token"]
+
+
 def create_account(index):
+
+    url = f"{BASE_URL}/accounts/"
 
     payload = {
         "account_number": f"ACC{random.randint(100000, 999999)}",
@@ -41,8 +74,9 @@ def create_account(index):
     }
 
     response = requests.post(
-        f"{BASE_URL}/accounts/",
-        json=payload
+        url,
+        json=payload,
+        headers=HEADERS
     )
 
     try:
@@ -56,6 +90,8 @@ def create_account(index):
 
 
 def create_transaction(account_id, index):
+
+    url = f"{BASE_URL}/transactions/"
 
     amount = random.randint(1000, 150000)
 
@@ -75,14 +111,24 @@ def create_transaction(account_id, index):
     }
 
     response = requests.post(
-        f"{BASE_URL}/transactions/",
-        json=payload
+        url,
+        json=payload,
+        headers=HEADERS
     )
 
     print(response.json())
 
 
 def main():
+
+    global HEADERS
+
+    token = get_auth_token()
+
+    HEADERS = {
+        "Authorization":
+            f"Bearer {token}"
+    }
 
     created_accounts = []
 

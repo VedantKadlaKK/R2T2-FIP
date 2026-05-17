@@ -73,22 +73,22 @@ function App() {
       };
 
       const summaryResponse = await axios.get(
-        "http://127.0.0.1:8000/transactions/analytics/summary",
+        "/api/transactions/analytics/summary",
         config
       );
 
       const transactionResponse = await axios.get(
-        "http://127.0.0.1:8000/transactions/",
+        "/api/transactions/",
         config
       );
 
       const fraudResponse = await axios.get(
-        "http://127.0.0.1:8000/transactions/fraudulent",
+        "/api/transactions/fraudulent",
         config
       );
 
       const analyticsResponse = await axios.get(
-        "http://127.0.0.1:8000/transactions/analytics/risk-distribution",
+        "/api/transactions/analytics/risk-distribution",
         config
       );
 
@@ -121,7 +121,7 @@ function App() {
       if (isRegister) {
 
         await axios.post(
-          "http://127.0.0.1:8000/auth/register",
+          "/api/auth/register",
           {
             username,
             email,
@@ -143,7 +143,7 @@ function App() {
       formData.append("password", password);
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/auth/login",
+        "/api/auth/login",
         formData,
         {
           headers: {
@@ -180,7 +180,37 @@ function App() {
 
     setSummary(null);
   };
+const startDemo = async () => {
 
+    try {
+
+        const response = await axios.post(
+            "/api/demo/start"
+        )
+
+        alert(response.data.message)
+
+    } catch (error) {
+
+        console.error(error)
+    }
+}
+
+const stopDemo = async () => {
+
+    try {
+
+        const response = await axios.post(
+            "/api/demo/stop"
+        )
+
+        alert(response.data.message)
+
+    } catch (error) {
+
+        console.error(error)
+    }
+}
   const chartData = summary ? [
     {
       name: "Transactions",
@@ -320,7 +350,35 @@ function App() {
 
         <div>
           <h1>R2T2-FIP Dashboard</h1>
+<button
+  onClick={startDemo}
+  style={{
+    padding: "10px 20px",
+    backgroundColor: "#2563eb",
+    color: "white",
+    border: "none",
+    borderRadius: "8px",
+    cursor: "pointer",
+    marginBottom: "20px"
+  }}
+>
+  Start Demo
+</button>
 
+<button
+  onClick={stopDemo}
+  style={{
+    padding: "10px 20px",
+    backgroundColor: "#dc2626",
+    color: "white",
+    border: "none",
+    borderRadius: "8px",
+    cursor: "pointer",
+    marginLeft: "10px"
+  }}
+>
+  Stop Demo
+</button>
           <p className="last-updated">
             Last Updated: {lastUpdated}
           </p>

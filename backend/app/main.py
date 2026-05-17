@@ -22,7 +22,9 @@ from app.database import engine, Base
 
 from app.models.account import Account
 from app.models.transaction import Transaction
-
+from app.routes.demo_routes import (
+    router as demo_router
+)
 from app.routes.account_routes import router as account_router
 from app.routes.transaction_routes import router as transaction_router
 from app.routes.auth_routes import (
@@ -57,7 +59,7 @@ app.add_middleware(
 app.include_router(account_router)
 app.include_router(transaction_router)
 app.include_router(auth_router)
-
+app.include_router(demo_router)
 
 # Request logging middleware
 @app.middleware("http")
